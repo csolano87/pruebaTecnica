@@ -1,0 +1,32 @@
+# Variables de entorno
+**/.env
+**/.env.*
+!**/.env.example
+
+# Backend Laravel
+backend/vendor/
+backend/storage/logs/*.log
+backend/storage/*.key
+backend/bootstrap/cache/*.php
+backend/public/storage
+backend/.phpunit.result.cache
+backend/.phpunit.cache/
+
+# Frontend React
+fron_react/node_modules/
+fron_react/dist/
+fron_react/coverage/
+fron_react/.vite/
+
+# Archivos temporales
+*.log
+*.zip
+*.tmp
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

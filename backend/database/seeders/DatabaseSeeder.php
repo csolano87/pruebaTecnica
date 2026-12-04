@@ -1,0 +1,5 @@
+<?php
+namespace Database\Seeders;
+use Illuminate\Database\Seeder;
+use App\Models\{Role,Person,User,Menu};
+class DatabaseSeeder extends Seeder {public function run():void{foreach(['ADMIN'=>'Administrador','USER'=>'Usuario'] as $code=>$name){$role=Role::firstOrCreate(['code'=>$code],['name'=>$name]);$menu=Menu::firstOrCreate(['code'=>$code.'_HOME'],['name'=>$code==='ADMIN'?'Dashboard':'Bienvenida','path'=>$code==='ADMIN'?'/dashboard':'/welcome']);$role->menus()->syncWithoutDetaching([$menu->id]);$p=Person::firstOrCreate(['identification'=>$code==='ADMIN'?'1203574901':'1203574902'],['first_name'=>$code==='ADMIN'?'Ana':'Juan','first_last_name'=>'Perez','second_last_name'=>'Lopez']);$u=User::firstOrCreate(['person_id'=>$p->id],['username'=>$code==='ADMIN'?'Admin2026':'Usuario2026','email'=>$code==='ADMIN'?'aperezl@mail.com':'jperezl@mail.com','password'=>'Demo!2026']);$u->roles()->syncWithoutDetaching([$role->id]);}}}
