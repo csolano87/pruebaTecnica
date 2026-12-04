@@ -104,7 +104,7 @@ Las versiones de las dependencias se encuentran definidas en los archivos compos
 ### 7.1. Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/csolano87/pruebaTecnica.git
 cd Prueba_tecnica
 ```
 
